@@ -1,6 +1,6 @@
 import os
 from groq import Groq
-from prompts import GROQ_SYSTEM_PROMPT
+from utils.prompts import GROQ_SYSTEM_PROMPT
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -12,11 +12,11 @@ def call_groq(query: str) -> dict:
         model="llama-3.1-8b-instant",
         messages=[
             {"role": "system", "content": GROQ_SYSTEM_PROMPT},
-            {"role": "user", "content": query}
+            {"role": "user",   "content": query}
         ]
     )
     return {
         "response": response.choices[0].message.content,
-        "model": "Groq (llama3-8b-8192)",
-        "tokens": response.usage.total_tokens
+        "model":    "Groq (llama-3.1-8b)",
+        "tokens":   response.usage.total_tokens
     }
